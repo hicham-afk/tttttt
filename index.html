@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💬 مساعد Mistral الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- الشريط العلوي -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>مساعد Mistral</h1>
+            </div>
+            <div class="model-info">
+                <span class="model-tag">Mistral AI</span>
+                <button id="clear-chat" class="btn-clear">
+                    <i class="fas fa-trash"></i> مسح المحادثة
+                </button>
+            </div>
+        </header>
+
+        <!-- منطقة الدردشة -->
+        <div class="chat-container" id="chat-container">
+            <!-- الرسائل تظهر هنا -->
+            <div class="welcome-message">
+                <div class="bot-message">
+                    <div class="avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-content">
+                        <div class="sender">مساعد Mistral</div>
+                        <div class="text">
+                            مرحباً! أنا مساعد ذكي مدعوم بتقنية Mistral AI. 
+                            <br>كيف يمكنني مساعدتك اليوم؟
+                        </div>
+                        <div class="timestamp" id="current-time"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- منطقة الإدخال -->
+        <div class="input-container">
+            <div class="input-wrapper">
+                <textarea 
+                    id="user-input" 
+                    placeholder="اكتب رسالتك هنا..." 
+                    rows="1"
+                    onkeydown="handleKeyPress(event)"
+                ></textarea>
+                <div class="input-actions">
+                    <button id="send-btn" class="btn-send" onclick="sendMessage()">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>إرسال</span>
+                    </button>
+                    <button id="mic-btn" class="btn-icon" title="التحدث">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="disclaimer">
+                <i class="fas fa-info-circle"></i>
+                يستخدم هذا الموقع Mistral AI API. قد تحتوي الإجابات على أخطاء.
+            </div>
+        </div>
+
+        <!-- تحميل -->
+        <div id="loading" class="loading hidden">
+            <div class="loading-content">
+                <div class="typing-indicator">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <p>جاري التفكير...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
